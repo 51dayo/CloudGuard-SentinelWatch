@@ -1,4 +1,4 @@
-# CloudGuard-SentinelWatch
+
 # CloudGuard-SentinelWatch
 ## Cloud-Native Threat Detection & Monitoring with Microsoft Sentinel + Defender XDR
 
