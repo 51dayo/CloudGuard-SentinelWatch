@@ -57,7 +57,7 @@ The lab extends an existing on-premises Active Directory environment — both en
 
 > Replace with your own architecture diagram screenshot once uploaded:
 >
-> ![Architecture Diagram](screenshots/architecture-diagram.png)
+> ![Architecture Diagram](assets/images/architecture-diagram.png)
 
 ---
 
