@@ -20,42 +20,8 @@ The lab extends an existing on-premises Active Directory environment — both en
 ## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    On-Premises VMware Lab                        │
-│                                                                  │
-│  ┌──────────────────────┐    ┌──────────────────────┐           │
-│  │   Windows Server     │    │   Windows Client     │           │
-│  │   (Domain Controller)│    │   (Domain-Joined)    │           │
-│  │                      │    │                      │           │
-│  │  • Sysmon            │    │  • Sysmon            │           │
-│  │  • Atomic Red Team   │    │  • Atomic Red Team   │           │
-│  │  • AMA Agent         │    │  • AMA Agent         │           │
-│  │  • Azure Arc         │    │  • Azure Arc         │           │
-│  └──────────┬───────────┘    └──────────┬───────────┘           │
-│             │                           │                        │
-└─────────────┼───────────────────────────┼────────────────────────┘
-              │     Azure Arc Bridge       │
-              ▼                           ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                      Microsoft Azure                             │
-│                                                                  │
-│  ┌─────────────────────────────────────────────────────────┐    │
-│  │              Log Analytics Workspace                     │    │
-│  │                                                          │    │
-│  │   SecurityEvent table │ Event table (Sysmon)            │    │
-│  └──────────────────────────────┬──────────────────────────┘    │
-│                                 │                                │
-│                                 ▼                                │
-│  ┌─────────────────────────────────────────────────────────┐    │
-│  │              Microsoft Sentinel                          │    │
-│  │                                                          │    │
-│  │   Data Connectors  │  KQL Analytics Rules               │    │
-│  │   Incidents        │  Workbook Dashboard                 │    │
-│  └─────────────────────────────────────────────────────────┘    │
-└─────────────────────────────────────────────────────────────────┘
-```
 
-> Replace with your own architecture diagram screenshot once uploaded:
+```
 >
 > ![Architecture Diagram](assets/images/architecture-diagram.png)
 
@@ -68,7 +34,7 @@ The lab extends an existing on-premises Active Directory environment — both en
 | Hypervisor | VMware Workstation |
 | Endpoint 1 | Windows Server 2022 — Domain Controller (domain-joined) |
 | Endpoint 2 | Windows 10/11 Client — Domain-joined |
-| Cloud | Microsoft Azure (free tier) |
+| Cloud | Microsoft Azure |
 | SIEM | Microsoft Sentinel |
 | Onboarding | Azure Arc (hybrid machine management) |
 | Agent | Azure Monitor Agent (AMA) |
@@ -97,13 +63,13 @@ Standard Azure Monitor Agent deployment assumes cloud-native VMs. For on-premise
 
 **1.1 — Azure Arc onboarding script running on the Windows Server:**
 
-![Azure Arc onboarding script running in PowerShell](screenshots/arc-onboarding-script.png)
+![Azure Arc onboarding script running in PowerShell](assets/images/arc-onboarding-script.png)
 
 <br>
 
 **1.2 — Both machines showing Connected status in the Azure portal:**
 
-![Azure Arc — both servers connected](screenshots/arc-servers-connected.png)
+![Azure Arc — both servers connected](assets/images/arc-servers-connected.png)
 
 ---
 
@@ -117,19 +83,19 @@ Standard Azure Monitor Agent deployment assumes cloud-native VMs. For on-premise
 
 **2.1 — Log Analytics Workspace created in Azure portal:**
 
-![Log Analytics Workspace created](screenshots/log-analytics-workspace.png)
+![Log Analytics Workspace created](assets/images/log-analytics-workspace.png)
 
 <br>
 
 **2.2 — Microsoft Sentinel enabled on the workspace:**
 
-![Microsoft Sentinel enabled on workspace](screenshots/sentinel-enabled.png)
+![Microsoft Sentinel enabled on workspace](assets/images/sentinel-enabled.png)
 
 <br>
 
 **2.3 — Windows Security Events solution installed from Content Hub:**
 
-![Content Hub — Windows Security Events solution installed](screenshots/content-hub-installed.png)
+![Content Hub — Windows Security Events solution installed](assets/images/content-hub-installed.png)
 
 <br>
 
@@ -140,13 +106,13 @@ The DCR was created inside the connector page with the following settings:
 - Resources: Windows Server + Windows Client (both Arc-registered)
 - Event tier: **Common** (logon events, process creation, account changes, privilege use)
 
-![Data Collection Rule — both VMs added as resources](screenshots/dcr-configuration.png)
+![Data Collection Rule — both VMs added as resources](assets/images/dcr-configuration.png)
 
 <br>
 
 **2.5 — Data connector showing Active status:**
 
-![Windows Security Events connector — Active](screenshots/data-connector-active.png)
+![Windows Security Events connector — Active](assets/images/data-connector-active.png)
 
 <br>
 
@@ -157,7 +123,7 @@ SecurityEvent
 | take 10
 ```
 
-![Sentinel Logs — SecurityEvent results confirming ingestion from both VMs](screenshots/log-ingestion-verified.png)
+![Sentinel Logs — SecurityEvent results confirming ingestion from both VMs](assets/images/log-ingestion-verified.png)
 
 Both VMs confirmed sending events. Sysmon telemetry also flows through the Windows Event Log channel and is captured under the `Event` table.
 
@@ -180,7 +146,7 @@ Two MITRE ATT&CK techniques were executed on the **Windows Client** using Atomic
 Invoke-AtomicTest T1059.001
 ```
 
-![Atomic Red Team — T1059.001 PowerShell test running](screenshots/atomictest-t1059-execution.png)
+![Atomic Red Team — T1059.001 PowerShell test running](assets/images/atomictest-t1059-execution.png)
 
 <br>
 
@@ -190,7 +156,7 @@ Invoke-AtomicTest T1059.001
 Invoke-AtomicTest T1136.001
 ```
 
-![Atomic Red Team — T1136.001 local account creation test running](screenshots/atomictest-t1136-execution.png)
+![Atomic Red Team — T1136.001 local account creation test running](assets/images/atomictest-t1136-execution.png)
 
 <br>
 
@@ -204,7 +170,7 @@ SecurityEvent
 | sort by TimeGenerated desc
 ```
 
-![Sentinel Logs — EventID 4688 and 4720 from attack simulation](screenshots/attack-events-in-sentinel.png)
+![Sentinel Logs — EventID 4688 and 4720 from attack simulation](assets/images/attack-events-in-sentinel.png)
 
 ---
 
@@ -232,7 +198,7 @@ SecurityEvent
 
 **4.1 — Query returning results against the simulated attack data:**
 
-![KQL T1059.001 — query results showing PowerShell detection hit](screenshots/kql-t1059-results.png)
+![KQL T1059.001 — query results showing PowerShell detection hit](assets/images/kql-t1059-results.png)
 
 ---
 
@@ -251,7 +217,7 @@ SecurityEvent
 
 **4.2 — Query returning results against the simulated attack data:**
 
-![KQL T1136.001 — query results showing new account creation hit](screenshots/kql-t1136-results.png)
+![KQL T1136.001 — query results showing new account creation hit](assets/images/kql-t1136-results.png)
 
 ---
 
@@ -271,19 +237,19 @@ SecurityEvent
 
 **4.3 — Analytics Rule logic configured in Sentinel:**
 
-![Sentinel Analytics Rule — rule logic and KQL tab](screenshots/analytics-rule-config.png)
+![Sentinel Analytics Rule — rule logic and KQL tab](assets/images/analytics-rule-config.png)
 
 <br>
 
 **4.4 — MITRE ATT&CK tactic and technique mapped to the rule:**
 
-![Sentinel Analytics Rule — MITRE ATT&CK mapping](screenshots/analytics-rule-mitre-mapping.png)
+![Sentinel Analytics Rule — MITRE ATT&CK mapping](assets/images/analytics-rule-mitre-mapping.png)
 
 <br>
 
 **4.5 — Both analytics rules Active and scheduled:**
 
-![Sentinel Analytics — both rules showing Active status](screenshots/analytics-rules-active.png)
+![Sentinel Analytics — both rules showing Active status](assets/images/analytics-rules-active.png)
 
 ---
 
@@ -295,13 +261,13 @@ With analytics rules live, Sentinel automatically created incidents when the rul
 
 **5.1 — Sentinel Incidents panel — both T1059 and T1136 incidents auto-created:**
 
-![Sentinel Incidents — automatically generated incidents](screenshots/sentinel-incidents.png)
+![Sentinel Incidents — automatically generated incidents](assets/images/sentinel-incidents.png)
 
 <br>
 
 **5.2 — Incident detail view showing entities, timeline, and alert evidence:**
 
-![Sentinel Incident — full investigation view with entities and timeline](screenshots/incident-detail-view.png)
+![Sentinel Incident — full investigation view with entities and timeline](assets/images/incident-detail-view.png)
 
 ---
 
@@ -324,7 +290,7 @@ A Sentinel **Workbook** was created under **Sentinel > Workbooks > Add workbook*
 
 **5.3 — Completed Sentinel Workbook dashboard:**
 
-![Sentinel Workbook — security event analysis dashboard](screenshots/workbook-dashboard.png)
+![Sentinel Workbook — security event analysis dashboard](assets/images/workbook-dashboard.png)
 
 ---
 
