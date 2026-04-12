@@ -11,7 +11,7 @@
 
 ## Overview
 
-This project demonstrates a fully operational cloud-native Security Operations Centre (SOC) pipeline — from endpoint onboarding to real-time threat detection, automated incident creation, and workbook-driven analysis. Built on Microsoft Azure, it integrates **Microsoft Sentinel** as the SIEM with **Windows Security Events** ingestion, simulated adversary behaviour via **Atomic Red Team**, and custom **KQL detection rules** that automatically surface incidents in Sentinel.
+This project demonstrates a fully operational cloud-native Security Operations Centre (SOC) pipeline from endpoint onboarding to real-time threat detection, automated incident creation, and workbook-driven analysis. Built on Microsoft Azure, it integrates **Microsoft Sentinel** as the SIEM with **Windows Security Events** ingestion, simulated adversary behaviour via **Atomic Red Team**, and custom **KQL detection rules** that automatically surface incidents in Sentinel.
 
 The lab extends an existing on-premises Active Directory environment — both endpoints are domain-joined Windows machines previously used for AD attack simulations — making this a realistic hybrid enterprise architecture.
 
@@ -142,7 +142,7 @@ Two MITRE ATT&CK techniques were executed on the **Windows Client** using Atomic
 Invoke-AtomicTest T1059.001
 ```
 
-![Atomic Red Team — T1059.001 PowerShell test running](assets/images/atomictest-t1059-execution.PNG)
+![Atomic Red Team — T1059.001 PowerShell test running](assets/images/atomictest-t1059.001-execution.png)
 
 <br>
 
@@ -152,7 +152,7 @@ Invoke-AtomicTest T1059.001
 Invoke-AtomicTest T1136.001
 ```
 
-![Atomic Red Team — T1136.001 local account creation test running](assets/images/atomictest-t1136-execution.PNG)
+![Atomic Red Team — T1136.001 local account creation test running](assets/images/atomictest-t1136.001-execution.png)
 
 <br>
 
@@ -357,37 +357,7 @@ CloudGuard-SentinelWatch/
 - **SOAR integration** — connect Sentinel to Logic Apps or Shuffle to auto-respond to incidents (e.g., disable a user account when T1136 fires)
 - **Threat intelligence** — integrate Microsoft Threat Intelligence connector to enrich alerts with known malicious IPs/domains
 - **Sysmon-specific rules** — leverage the `Event` table for deeper detections using Sysmon Event IDs (1, 3, 8, 22) that Windows Security Events alone cannot surface
-- **Multi-stage incident correlation** — chain T1059 → T1136 as a multi-step incident to simulate a realistic attack sequence
 - **Cost monitoring** — set up Azure Monitor budget alerts to track ingestion costs at scale
-
----
-
-## Certifications This Project Maps To
-
-| Exam | Name | Relevance |
-|---|---|---|
-| SC-200 | Microsoft Security Operations Analyst | Core — Sentinel, KQL, Defender XDR are primary exam domains |
-| AZ-900 | Azure Fundamentals | Azure portal, resource groups, Arc, Monitor |
-| SC-900 | Microsoft Security Fundamentals | Sentinel overview, Defender suite, zero trust |
-| CySA+ | CompTIA Cybersecurity Analyst | Threat detection, log analysis, incident response |
-
----
-
-## Related Projects
-
-- [Active Directory Attack & Defence Lab](../AD-Lab) — Splunk, Sysmon, Hydra brute force simulation (prerequisite lab)
-
----
-
-*Part of a cybersecurity portfolio covering EDR, SOAR, cloud SIEM, threat intelligence, deception technology, and vulnerability management.*| Endpoint 1 | Windows Server 2022 — Domain Controller (domain-joined) |
-| Endpoint 2 | Windows 10/11 Client — Domain-joined |
-| Cloud | Microsoft Azure (free tier) |
-| SIEM | Microsoft Sentinel |
-| Onboarding | Azure Arc (hybrid machine management) |
-| Agent | Azure Monitor Agent (AMA) |
-| Telemetry | Sysmon + Windows Security Events |
-| Simulation | Atomic Red Team |
-| Query Language | KQL (Kusto Query Language) |
 
 ---
 
@@ -515,7 +485,7 @@ A Sentinel **Workbook** was created for visual analysis of security events and i
 | Top targeted accounts | Bar chart | Aggregated by Account |
 | New accounts created | Table | EventID 4720 |
 | Suspicious PowerShell activity | Table | EventID 4688 + CommandLine filter |
-| Incidents by severity | Pie chart | SecurityIncident table |
+| Incidents by severity | Time chart | SecurityIncident table |
 | Events by computer | Bar chart | Aggregated by Computer |
 
 ---
@@ -572,9 +542,6 @@ CloudGuard-SentinelWatch/
 - **Sysmon-specific rules** — leverage the `Event` table for deeper detections using Sysmon Event IDs (1, 3, 8, 22) that Windows Security Events alone cannot surface
 - **Multi-stage incident correlation** — chain T1059 → T1136 as a multi-step incident to simulate a realistic attack sequence
 - **Cost monitoring** — set up Azure Monitor budget alerts to track ingestion costs at scale
-
----
-
 
 ---
 
