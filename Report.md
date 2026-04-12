@@ -14,7 +14,7 @@
 
 ---
 
-## 1. Executive Summary
+## 1. Summary
 
 This report documents the end-to-end implementation of a cloud-native threat detection pipeline using Microsoft Sentinel as the central SIEM. The lab extended an existing on-premises Active Directory environment by onboarding two domain-joined Windows endpoints to Azure via Azure Arc, configuring log ingestion through the Windows Security Events data connector, simulating adversary behaviour using Atomic Red Team, authoring KQL-based detection rules, and delivering a workbook dashboard for security event visualisation.
 
@@ -45,10 +45,10 @@ Two MITRE ATT&CK techniques were successfully simulated (T1059.001 and T1136.001
 |---|---|
 | Hypervisor | VMware Workstation (local) |
 | Endpoint 1 | Windows Server 2022 — Active Directory Domain Controller |
-| Endpoint 2 | Windows 10/11 — Domain-joined client workstation |
+| Endpoint 2 | Windows 10 Pro — Domain-joined client workstation |
 | Domain | Previously configured Active Directory domain |
-| Cloud platform | Microsoft Azure (free tier) |
-| Region | [Your Azure region] |
+| Cloud platform | Microsoft Azure |
+| Region | [EastUS] |
 
 ### 3.2 Pre-existing Configuration
 
