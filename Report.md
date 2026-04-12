@@ -318,6 +318,7 @@ The workbook provides a single-pane view for triaging alerts, identifying affect
 | AMA agent installation delay after DCR creation | Waited 10–15 minutes and refreshed the connector status page — agent installation is asynchronous and triggers via Arc |
 | No events visible immediately after connector setup | Confirmed DCR was correctly pointing to both Arc machines; events appeared after ~10 minutes once AMA initialised |
 | T1059.001 atomic test generates many events quickly | Time-scoped the validation KQL query to the last 30 minutes to isolate simulation events from baseline noise |
+| Encountered issue ingesting sysmon logs in log analytics | Installed the Windows Forwarded Events Connector and used the WindowsEvent table |
 
 ---
 
@@ -369,6 +370,7 @@ The workbook provides a single-pane view for triaging alerts, identifying affect
 | MITRE ATT&CK | https://attack.mitre.org |
 | KQL reference | https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/ |
 | Sysmon | https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon |
+| Ingesting Sysmon log | https://jeffreyappel.nl/deploy-sysmon-and-collect-data-with-sentinel-and-the-ama-agent/ |
 
 ---
 
